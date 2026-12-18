@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2c">
+  <title>Quiz R&D — Houssem Kessentini & Omar Ben Ayed</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--ink:#122033;--muted:#778397;--paper:#f5f7f8;--navy:#101b2c;--lime:#c9f36a;--line:#e7ebef;--green:#26865f;--red:#bd4d50;--shadow:0 25px 70px #14243b12}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}button{font:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:310px 1fr}
+    .sidebar{background:var(--navy);color:#fff;padding:36px 30px;display:flex;flex-direction:column;position:relative;overflow:hidden}.sidebar:after{content:'';position:absolute;width:300px;height:300px;border:1px solid #ffffff0d;border-radius:50%;bottom:-140px;left:-130px;box-shadow:0 0 0 35px #ffffff07,0 0 0 70px #ffffff04;pointer-events:none}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.03em}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--lime);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:17px}.brand small{display:block;color:#9aa8bb;font-size:10px;font-weight:500;letter-spacing:.15em;margin-top:4px}.author{margin-top:84px}.eyebrow{color:#a8bd76;text-transform:uppercase;letter-spacing:.17em;font-size:10px;font-weight:700}.author h1{font-family:Manrope,sans-serif;font-size:31px;line-height:1.16;margin:13px 0 9px;letter-spacing:-.04em}.author p{color:#abb6c5;font-size:13px;line-height:1.65;margin:0}.side-rule{height:1px;background:#ffffff19;margin:27px 0 22px}.side-label{color:#77869b;font-size:10px;text-transform:uppercase;letter-spacing:.15em;font-weight:700}.topic-list{list-style:none;padding:0;margin:15px 0 0;display:grid;gap:13px}.topic-list li{display:flex;align-items:center;gap:11px;color:#c0c9d4;font-size:12px}.topic-num{font-size:10px;color:#9eb968;font-weight:700;width:20px}.side-bottom{margin-top:auto;padding-top:35px;color:#8190a4;font-size:11px;line-height:1.7}.side-bottom strong{color:#e6ebf1;font-weight:600}
+    .main{padding:36px clamp(24px,6vw,90px);display:flex;flex-direction:column;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:600}.top-pill{border:1px solid #dfe5e9;border-radius:99px;padding:9px 13px;color:#637184;font-size:11px;font-weight:600;white-space:nowrap}.top-pill span{color:#9bbd50;margin-right:6px}.quiz-wrap{width:min(100%,760px);margin:55px auto 35px}.intro{margin-bottom:24px}.intro h2{font:800 clamp(28px,3vw,38px)/1.2 Manrope,sans-serif;letter-spacing:-.045em;margin:9px 0}.intro p{font-size:14px;color:var(--muted);margin:0}.progress-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin:27px 0 10px}.progress-row strong{color:var(--ink);font-weight:700}.progress-track{height:5px;background:#e6ebee;border-radius:9px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--lime);border-radius:9px;transition:width .45s ease}.card{background:#fff;border:1px solid #edf0f2;border-radius:22px;padding:clamp(22px,4vw,38px);box-shadow:var(--shadow);margin-top:23px}.question-meta{display:flex;align-items:center;gap:10px;color:#8792a1;font-size:11px;font-weight:600}.q-tag{color:#52642f;background:#f2f8e4;padding:6px 10px;border-radius:99px;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.question{font:700 clamp(20px,2.4vw,27px)/1.42 Manrope,sans-serif;letter-spacing:-.025em;margin:19px 0 22px}.answers{display:grid;gap:10px}.answer{width:100%;border:1px solid var(--line);background:#fff;color:#344255;padding:14px 15px;border-radius:12px;display:flex;align-items:center;gap:13px;text-align:left;cursor:pointer;transition:.18s ease}.answer:hover:not(:disabled){border-color:#bbd681;background:#fbfdf6;transform:translateY(-1px)}.answer:focus-visible,.primary:focus-visible,.secondary:focus-visible{outline:3px solid #9cc553;outline-offset:3px}.letter{width:27px;height:27px;border-radius:8px;background:#f2f4f6;color:#7b8795;display:grid;place-items:center;flex:none;font-size:11px;font-weight:700}.answer-text{font-size:13px;line-height:1.5}.answer.correct{border-color:#a8d8bd;background:#f3fbf6;color:#246b4e}.answer.correct .letter{background:#d9f1e3;color:#24734f}.answer.wrong{border-color:#ebbbbb;background:#fff6f5;color:#9c4244}.answer.wrong .letter{background:#fce1df;color:#a84649}.answer.muted{opacity:.55}.feedback{min-height:24px;margin:16px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #f0f2f4;margin-top:19px;padding-top:17px}.hint{font-size:11px;color:#99a2ae}.primary,.secondary{border:0;border-radius:10px;padding:12px 18px;font-size:12px;font-weight:700;cursor:pointer;transition:.18s}.primary{background:var(--navy);color:#fff}.primary:hover{background:#223552;transform:translateY(-1px)}.primary:disabled{opacity:.38;cursor:not-allowed;transform:none}.secondary{background:#edf0f3;color:#435064}.secondary:hover{background:#e3e8ec}.hidden{display:none!important}.result{text-align:center;padding:22px 5px 8px}.result-icon{width:74px;height:74px;border-radius:24px;background:#f0f7df;display:grid;place-items:center;margin:0 auto 22px;font-size:31px}.result h3{font:800 31px Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 9px}.result p{max-width:430px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.7}.score-big{font:800 56px Manrope,sans-serif;letter-spacing:-.06em;margin:19px 0 0}.score-caption{font-size:11px;color:#8893a0;margin-bottom:24px}.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.footer{margin:auto auto 0;width:min(100%,760px);display:flex;justify-content:space-between;gap:12px;color:#99a2ae;font-size:10px;padding-top:20px}.footer strong{color:#647184;font-weight:600}@media(max-width:820px){.shell{grid-template-columns:1fr}.sidebar{padding:21px 24px 19px}.author{margin-top:28px}.author h1{font-size:25px}.side-rule,.topic-list,.side-label,.side-bottom{display:none}.main{padding:22px 20px}.quiz-wrap{margin:37px auto 30px}.footer{margin-top:0}}@media(max-width:480px){.top-pill{font-size:10px;padding:8px 10px}.crumb{font-size:11px}.card{border-radius:17px;padding:20px 17px}.answer{padding:12px}.hint{max-width:135px}.footer{font-size:9px}}
+    .quiz-grid{display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:start}
+    .leaderboard-card{background:#fff;border:1px solid #edf0f2;border-radius:22px;padding:24px;box-shadow:var(--shadow);position:sticky;top:36px;max-height:calc(100vh - 72px);display:flex;flex-direction:column}
+    .leaderboard-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+    .leaderboard-card h4{margin:0;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .score-list{list-style:none;padding:0;margin:0;display:grid;gap:8px;overflow-y:auto;padding-right:4px}
+    .score-list::-webkit-scrollbar{width:4px}
+    .score-list::-webkit-scrollbar-track{background:#f1f1f1;border-radius:10px}
+    .score-list::-webkit-scrollbar-thumb{background:#ccc;border-radius:10px}
+    .btn-reset{background:none;border:none;color:var(--red);font-size:10px;font-weight:700;cursor:pointer;text-transform:uppercase;opacity:0.6;transition:0.2s}
+    .btn-reset:hover{opacity:1}@media(max-width:1100px){
+      .quiz-grid{grid-template-columns:1fr}
+      .leaderboard-card{position:static;margin-top:30px}
+    }
+    .hidden{display:none!important}
+    .name-input-wrap{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+    .name-input-wrap input{padding:14px 18px;border-radius:12px;border:1px solid var(--line);font-size:15px;width:100%;transition:.18s ease}
+    .name-input-wrap input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px #ffd16620}
+    .leaderboard{margin-top:30px;border-top:1px solid var(--line);padding-top:25px}
+    .leaderboard h4{margin:0 0 15px;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .score-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+    .score-item{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:#f8f9fc;border-radius:10px;font-size:13px}
+    .score-item .player-name{font-weight:600;color:var(--ink)}
+    .score-item .player-score{font-weight:800;color:var(--green);background:#e8f5f0;padding:4px 10px;border-radius:20px}
+    .secondary{background:transparent;border:1px solid var(--line);color:var(--muted);padding:12px 20px;border-radius:12px;font-weight:600;cursor:pointer;transition:.18s ease}
+    .secondary:hover{background:#f8f9fc;color:var(--ink);border-color:#cbd5e1}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    /* Responsive refresh: fluid spacing, brighter accents, and a compact phone header. */
+    :root{--ink:#17243b;--muted:#74829a;--paper:#f3f5fb;--navy:#182448;--lime:#ffd166;--line:#e4e9f2;--green:#16815d;--red:#c64755;--shadow:0 24px 64px #19264a14}
+    body{background:radial-gradient(ellipse at 82% 4%,#e7eafe 0,transparent 31%),var(--paper)}
+    .sidebar{background:linear-gradient(155deg,#202d59 0%,#172242 57%,#111a32 100%)}
+    .brand-mark{border-radius:13px;box-shadow:0 7px 20px #ffd16638}
+    .eyebrow{color:#b27b18}
+    .sidebar .eyebrow{color:#ffd166}
+    .main{padding-left:clamp(18px,5vw,76px);padding-right:clamp(18px,5vw,76px)}
+    .top-pill{background:#fff;border-color:#e6e9f2;box-shadow:0 5px 18px #18244808}
+    .top-pill span{color:#e9a800}
+    .progress-track{height:7px;background:#e5e8f0}
+    .progress-fill{background:linear-gradient(90deg,#ffd166,#ff9f68)}
+    .card{border-radius:24px;border-color:#e9edf5;box-shadow:0 26px 70px #1b2c5014,0 3px 12px #1b2c5008}
+    .q-tag{background:#fff4d9;color:#8d6011}
+    .answer{border-radius:14px;min-height:56px}
+    .answer:hover:not(:disabled){border-color:#f2c66b;background:#fffcf4}
+    .primary{background:linear-gradient(135deg,#263765,#182448);box-shadow:0 8px 18px #19274a20}
+    .primary:hover{background:linear-gradient(135deg,#354a83,#202f5c)}
+    .result-icon{background:#fff1cc;color:#a66c00}
+    .shell{min-height:100svh}
+    @media(max-width:820px){
+      .shell{min-height:100svh;grid-template-columns:minmax(0,1fr)}
+      .sidebar{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:16px clamp(16px,4vw,28px)}
+      .brand{flex:none}.brand-mark{width:36px;height:36px}
+      .brand small{font-size:9px;letter-spacing:.1em}
+      .author{margin:0;text-align:right;min-width:0}
+      .author .eyebrow,.author p{display:none}
+      .author h1{font-size:clamp(15px,2.5vw,20px);line-height:1.2;margin:0;white-space:nowrap}
+      .author h1 br{display:none}
+      .main{padding:20px clamp(16px,4vw,30px) 24px}
+      .quiz-wrap{width:min(100%,700px);margin:clamp(28px,5vh,48px) auto 30px}
+      .footer{margin-top:auto}
+    }
+    @media(max-width:520px){
+      .sidebar{gap:8px;padding:13px 14px}
+      .brand{gap:8px;font-size:10px;letter-spacing:0}
+      .brand-mark{width:32px;height:32px;border-radius:10px;font-size:15px}
+      .brand small{font-size:8px;letter-spacing:.07em;margin-top:2px}
+      .author h1{font-size:clamp(13px,4vw,17px)}
+      .main{padding:17px 14px 20px}
+      .topbar{align-items:flex-start}
+      .crumb{padding-top:7px;font-size:10px}
+      .top-pill{font-size:9px;padding:8px 9px}
+      .quiz-wrap{margin:30px auto 26px}
+      .intro{margin-bottom:21px}
+      .intro h2{font-size:clamp(26px,8vw,34px);line-height:1.12}
+      .intro p{font-size:13px;line-height:1.55;max-width:330px}
+      .progress-row{margin-top:22px;font-size:10px}
+      .card{padding:20px 16px;border-radius:19px;margin-top:18px}
+      .question{font-size:clamp(19px,5.7vw,24px);line-height:1.35;margin:16px 0 19px}
+      .answer{gap:10px;padding:11px;min-height:54px}
+      .answer-text{font-size:12px;line-height:1.45}
+      .letter{width:25px;height:25px}
+      .card-bottom{align-items:stretch;flex-direction:column-reverse;gap:10px;margin-top:15px;padding-top:14px}
+      .card-bottom .primary{width:100%;min-height:46px}
+      .hint{text-align:center;max-width:none}
+      .feedback{font-size:12px}
+      .result{padding:13px 0 5px}
+      .result h3{font-size:27px}
+      .score-big{font-size:48px}
+      .result-actions{flex-direction:column}
+      .result-actions button{width:100%;min-height:46px}
+      .footer{font-size:9px;line-height:1.5;padding-top:14px}
+      .footer span{max-width:64%}
+    }
+    @media(max-width:360px){
+      .brand{font-size:9px}.brand small{font-size:7px}
+      .author h1{font-size:12px}
+      .top-pill{font-size:8px;padding:7px}
+      .card{padding:18px 13px}
+      .footer{font-size:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">R</div><div>ÉDITION ÉTUDIANTE<small>PROJET DE FRANÇAIS</small></div></div>
+      <div class="author"><div class="eyebrow">Présenté par</div><h1>Houssem Kessentini<br>& Omar Ben Ayed</h1><p>Un quiz pour découvrir la recherche et le développement en génie informatique.</p></div>
+      <div class="side-rule"></div><div class="side-label">Au programme</div>
+      <ul class="topic-list"><li><span class="topic-num">01</span>Les bases de la R&amp;D</li><li><span class="topic-num">02</span>Recherche et expérimentation</li><li><span class="topic-num">03</span>Innovation en informatique</li><li><span class="topic-num">04</span>Défis et perspectives</li></ul>
+      <div class="side-bottom">RECHERCHE &amp; DÉVELOPPEMENT II<br><strong>Génie informatique · 2026</strong></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb">Accueil&nbsp; / &nbsp;<b>Quiz interactif</b></div><div class="top-pill"><span>●</span> 10 questions · À votre rythme</div></header>
+      <section class="quiz-wrap" style="width:min(100%, 1100px);">
+        <div class="quiz-grid">
+          <div class="quiz-main-area">
+            <div id="start-screen">
+              <div class="intro"><div class="eyebrow">Bienvenue</div><h2>Prêt pour le défi ?</h2><p>Entrez votre nom pour commencer le quiz et enregistrer votre score.</p></div>
+              <div class="card">
+                <div class="name-input-wrap">
+                  <input type="text" id="player-name" placeholder="Votre nom ou pseudonyme..." maxlength="20">
+                  <button class="primary" id="start-btn">Commencer le quiz&nbsp; →</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="quiz-content" class="hidden">
+              <div class="intro"><div class="eyebrow">Testez vos connaissances</div><h2>La R&amp;D, en pratique.</h2><p>Choisissez une réponse et découvrez votre résultat à la fin.</p></div>
+              <div class="progress-row"><span id="progress-label">Question 1 sur 10</span><strong id="score-label">0 point</strong></div>
+              <div class="progress-track" aria-label="Progression du quiz"><div class="progress-fill" id="progress-fill"></div></div>
+              <section class="card" id="quiz-card" aria-live="polite">
+                <div class="question-meta"><span class="q-tag" id="category">Les bases</span><span id="question-count">QUESTION 01</span></div>
+                <h3 class="question" id="question"></h3>
+                <div class="answers" id="answers"></div>
+                <p class="feedback" id="feedback" aria-live="polite"></p>
+                <div class="card-bottom"><span class="hint" id="hint">Une seule réponse est correcte.</span><button class="primary" id="next" disabled>Valider la réponse&nbsp; →</button></div>
+              </section>
+              <section class="card hidden" id="result-card" aria-live="polite">
+                <div class="result"><div class="result-icon" id="result-icon">✦</div><div class="eyebrow">Quiz terminé</div><h3 id="result-title">Bien joué !</h3><p id="result-text"></p><div class="score-big" id="final-score">0/10</div><div class="score-caption">bonnes réponses</div><div class="result-actions"><button class="primary" id="restart">Recommencer le quiz&nbsp; ↻</button><button class="secondary" id="review">Revoir mes réponses</button></div></div>
+              </section>
+            </div>
+          </div>
+
+          <aside class="leaderboard-card" id="leaderboard-section">
+            <div class="leaderboard-header">
+              <h4>Classement</h4>
+              <button class="btn-reset" id="reset-scores">Réinitialiser</button>
+            </div>
+            <div id="score-list" class="score-list">
+              <!-- Les scores seront injectés ici -->
+              <p style="font-size:12px;color:var(--muted);text-align:center;">Aucun score enregistré pour le moment.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <footer class="footer"><span>Une idée devient innovation lorsqu’elle crée une valeur concrète.</span><strong>HOUSSEM KESSENTINI & OMAR BEN AYED</strong></footer>
+    </main>
+  </div>
+  <script>
+    const questions = [
+      {category:'Les bases',q:'Quel est le rôle principal de la recherche et du développement ?',answers:['Relier les connaissances à des solutions innovantes','Remplacer toutes les méthodes existantes','Produire uniquement des rapports scientifiques','Commercialiser directement un produit'],correct:0,explanation:'La R&D transforme les connaissances en méthodes, prototypes et solutions qui peuvent créer de la valeur.'},
+      {category:'Objectifs',q:'Quel objectif consiste à améliorer la qualité, la sécurité ou la rapidité d’une solution ?',answers:['Créer de la valeur','Améliorer l’existant','Faire un état de l’art','Diffuser les résultats'],correct:1,explanation:'Améliorer l’existant, c’est rendre une solution déjà connue plus efficace, plus sûre ou de meilleure qualité.'},
+      {category:'Types de recherche',q:'Quel type de recherche vise d’abord à comprendre des principes, sans application immédiate nécessaire ?',answers:['La recherche appliquée','Le développement expérimental','La recherche fondamentale','La recherche commerciale'],correct:2,explanation:'La recherche fondamentale cherche à produire des connaissances et à comprendre des phénomènes.'},
+      {category:'Types de recherche',q:'Dans quel ordre ces étapes apparaissent-elles dans un exemple de projet informatique ?',answers:['Intégrer → étudier → adapter','Adapter → intégrer → étudier','Étudier un algorithme → l’adapter → l’intégrer','Tester → vendre → documenter'],correct:2,explanation:'On peut d’abord étudier un algorithme, l’adapter à un besoin concret, puis l’intégrer dans un logiciel.'},
+      {category:'Méthode',q:'Après avoir identifié le besoin, quelle étape vient ensuite dans le projet R&D présenté ?',answers:['L’état de l’art','La diffusion des résultats','Le déploiement final','La mesure de l’impact'],correct:0,explanation:'L’état de l’art permet d’étudier les travaux, solutions et technologies qui existent déjà.'},
+      {category:'Méthode',q:'Pourquoi tester un prototype et analyser ses résultats ?',answers:['Pour éviter de formuler une hypothèse','Pour mesurer les résultats et repérer les limites','Pour supprimer toute incertitude','Pour remplacer la documentation'],correct:1,explanation:'Les tests mesurent les résultats et mettent en évidence les limites à corriger lors des améliorations.'},
+      {category:'Génie informatique',q:'Lequel de ces domaines fait partie des pistes de R&D en génie informatique ?',answers:['La reliure de livres','L’architecture paysagère','La cybersécurité','La restauration de tableaux'],correct:2,explanation:'La cybersécurité fait partie des domaines cités, avec l’IA, le génie logiciel, les données et la robotique.'},
+      {category:'Exemple pratique',q:'Pour évaluer un système de détection de fraude, que faut-il notamment mesurer ?',answers:['La précision, le rappel, les faux positifs et le temps de traitement','Uniquement le nombre de pages de documentation','La popularité du nom du modèle','La taille de l’équipe de développement'],correct:0,explanation:'Une évaluation sérieuse compare notamment précision, rappel, faux positifs et temps de traitement.'},
+      {category:'Défis',q:'Quel enjeu demande de considérer les biais, l’équité et les effets sociaux ?',answers:['Le choix du langage de programmation','L’éthique et l’impact','La gestion des versions','La taille du prototype'],correct:1,explanation:'Une démarche responsable prend en compte l’éthique, les biais, l’équité et l’impact social et environnemental.'},
+      {category:'Perspectives',q:'Que cherche à favoriser l’informatique sobre ?',answers:['L’ajout de calculs inutiles','La réduction de la consommation énergétique','La suppression des tests','L’augmentation des faux positifs'],correct:1,explanation:'L’informatique sobre vise à limiter la consommation énergétique des systèmes.'}
+    ];
+    let index=0,score=0,selected=null,locked=false,history=[],reviewMode=false,playerName='';
+    const $=id=>document.getElementById(id);
+
+    function loadLeaderboard(){
+      let scores = JSON.parse(localStorage.getItem('quiz_scores') || '[]');
+      
+      // Données de test si vide pour la démonstration
+      if(scores.length === 0){
+        scores = [
+          {name: "Étudiant A", score: 8, date: new Date().toISOString()},
+          {name: "Étudiant B", score: 6, date: new Date().toISOString()}
+        ];
+        localStorage.setItem('quiz_scores', JSON.stringify(scores));
+      }
+
+      const list = $('score-list');
+      if(scores.length === 0){
+        list.innerHTML = '<p style="font-size:12px;color:var(--muted);text-align:center;">Aucun score enregistré pour le moment.</p>';
+        return;
+      }
+      // Sort scores by value (descending)
+      scores.sort((a, b) => b.score - a.score);
+      list.innerHTML = scores.map(s => `
+        <div class="score-item">
+          <span class="player-name">${s.name}</span>
+          <span class="player-score">${s.score}/${questions.length}</span>
+        </div>
+      `).join('');
+    }
+
+    $('reset-scores').addEventListener('click', () => {
+      if(confirm('Voulez-vous vraiment effacer tous les scores ?')) {
+        localStorage.removeItem('quiz_scores');
+        loadLeaderboard();
+      }
+    });
+
+    function saveScore(name, finalScore){
+      const scores = JSON.parse(localStorage.getItem('quiz_scores') || '[]');
+      scores.push({name, score: finalScore, date: new Date().toISOString()});
+      localStorage.setItem('quiz_scores', JSON.stringify(scores));
+      loadLeaderboard();
+    }
+
+    $('start-btn').addEventListener('click', () => {
+      const name = $('player-name').value.trim();
+      if(!name) {
+        $('player-name').style.borderColor = 'var(--red)';
+        return;
+      }
+      playerName = name;
+      $('start-screen').classList.add('hidden');
+      $('quiz-content').classList.remove('hidden');
+      render();
+    });
+
+    $('player-name').addEventListener('input', () => {
+      $('player-name').style.borderColor = 'var(--line)';
+    });
+
+    function render(){const item=questions[index];selected=null;locked=false;$('category').textContent=item.category;$('question-count').textContent=`QUESTION ${String(index+1).padStart(2,'0')}`;$('question').textContent=item.q;$('progress-label').textContent=`Question ${index+1} sur ${questions.length}`;$('score-label').textContent=`${score} ${score===1?'point':'points'}`;$('progress-fill').style.width=`${index/questions.length*100}%`;$('feedback').textContent='';$('feedback').className='feedback';$('hint').textContent=reviewMode?'Réponses et explication.':'Une seule réponse est correcte.';$('next').disabled=!reviewMode;$('next').innerHTML=reviewMode?(index===questions.length-1?'Retour au résultat&nbsp; →':'Question suivante&nbsp; →'):(index===questions.length-1?'Voir mon résultat&nbsp; →':'Valider la réponse&nbsp; →');$('answers').innerHTML='';item.answers.forEach((answer,i)=>{const btn=document.createElement('button');btn.className='answer';btn.type='button';btn.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span class="answer-text"></span>`;btn.querySelector('.answer-text').textContent=answer;if(reviewMode){btn.disabled=true;if(i===item.correct)btn.classList.add('correct');else if(i===history[index]?.chosen)btn.classList.add('wrong');else btn.classList.add('muted')}else btn.addEventListener('click',()=>choose(i));$('answers').appendChild(btn)});if(reviewMode){$('feedback').textContent=(history[index]?.chosen===item.correct?'✓ Votre réponse était correcte. ':'La bonne réponse est indiquée en vert. ')+item.explanation;$('feedback').classList.add(history[index]?.chosen===item.correct?'good':'bad')}}
+    function choose(i){if(locked)return;selected=i;locked=true;const item=questions[index],buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,n)=>{b.disabled=true;if(n===item.correct)b.classList.add('correct');else if(n===i)b.classList.add('wrong');else b.classList.add('muted')});const ok=i===item.correct;if(ok)score++;history.push({chosen:i,correct:item.correct});$('score-label').textContent=`${score} ${score===1?'point':'points'}`;$('feedback').textContent=(ok?'✓ Exactement ! ':'Pas tout à fait. ')+item.explanation;$('feedback').classList.add(ok?'good':'bad');$('hint').textContent=ok?'Bonne réponse !':'La bonne réponse est mise en évidence.';$('next').disabled=false;}
+    function finish(){ 
+      saveScore(playerName, score);
+      $('quiz-card').classList.add('hidden');$('result-card').classList.remove('hidden');$('progress-fill').style.width='100%';$('progress-label').textContent='Quiz terminé';$('final-score').textContent=`${score}/${questions.length}`;let title,text,icon;if(score===questions.length){title='Impressionnant !';text='Un sans-faute : vous maîtrisez les notions essentielles de la R&D présentées dans le projet.';icon='✦'}else if(score>=7){title='Très bon travail !';text='Vous avez de solides repères sur la démarche R&D. Quelques notions méritent encore une petite révision.';icon='✓'}else if(score>=4){title='Bon début !';text='Vous avez compris plusieurs notions clés. Parcourez à nouveau les thèmes puis retentez le quiz.';icon='↗'}else{title='À vous de rejouer !';text='Un nouveau passage dans les notions du projet vous aidera à progresser. Chaque essai compte.';icon='↻'}$('result-title').textContent=title;$('result-text').textContent=text;$('result-icon').textContent=icon;}
+    $('next').addEventListener('click',()=>{if(reviewMode){if(index<questions.length-1){index++;render()}else{$('quiz-card').classList.add('hidden');$('result-card').classList.remove('hidden');$('progress-label').textContent='Quiz terminé';$('score-label').textContent=`${score} ${score===1?'point':'points'}`;reviewMode=false}return}if(!locked)return;if(index<questions.length-1){index++;render()}else finish()});$('restart').addEventListener('click',()=>{index=0;score=0;history=[];reviewMode=false;$('result-card').classList.add('hidden');$('quiz-content').classList.add('hidden');$('start-screen').classList.remove('hidden');$('player-name').value = '';loadLeaderboard();});$('review').addEventListener('click',()=>{index=0;reviewMode=true;$('result-card').classList.add('hidden');$('quiz-card').classList.remove('hidden');render()});document.addEventListener('keydown',e=>{if(!$('quiz-content').classList.contains('hidden') && $('result-card').classList.contains('hidden')){if(!reviewMode&&!locked&&['1','2','3','4'].includes(e.key))choose(Number(e.key)-1);if(e.key==='Enter'&&!$('next').disabled)$('next').click()} else if (!$('start-screen').classList.contains('hidden') && e.key === 'Enter') { $('start-btn').click(); }});
+    
+    // Écouter les mises à jour du classement depuis d'autres onglets
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'quiz_scores') {
+        loadLeaderboard();
+      }
+    });
+
+    loadLeaderboard();
+  </script>
+</body>
+</html>
